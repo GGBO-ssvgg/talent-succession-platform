@@ -1,0 +1,463 @@
+[
+  {
+    "id": "N01",
+    "q": "研发中心在职有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 8.18,
+    "degraded": false,
+    "answer": "研发中心在职共有 130 人。"
+  },
+  {
+    "id": "N02",
+    "q": "市场部有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 6.89,
+    "degraded": false,
+    "answer": "市场部共有33人。"
+  },
+  {
+    "id": "N03",
+    "q": "财务部有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 7.61,
+    "degraded": false,
+    "answer": "财务部共有12人在职。"
+  },
+  {
+    "id": "N04",
+    "q": "全公司在职员工一共多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 6.67,
+    "degraded": false,
+    "answer": "全公司在职员工共有 458 人。"
+  },
+  {
+    "id": "N05",
+    "q": "研发中心包含离职和试用的一共有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 7.28,
+    "degraded": false,
+    "answer": "研发中心包含离职和试用的一共有142人。"
+  },
+  {
+    "id": "N06",
+    "q": "三级高危的流失预警有几条？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_churn_warnings"
+    ],
+    "latency": 6.4,
+    "degraded": false,
+    "answer": "三级高危的流失预警共有57条。"
+  },
+  {
+    "id": "N07",
+    "q": "流失预警总共有多少条？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_churn_warnings"
+    ],
+    "latency": 5.77,
+    "degraded": false,
+    "answer": "流失预警总共有110条。"
+  },
+  {
+    "id": "N08",
+    "q": "一共有多少个关键岗位？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_key_positions"
+    ],
+    "latency": 6.53,
+    "degraded": false,
+    "answer": "一共有16个关键岗位。"
+  },
+  {
+    "id": "N09",
+    "q": "所有关键岗位的继任候选加起来一共有多少条记录？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_key_positions"
+    ],
+    "latency": 6.67,
+    "degraded": false,
+    "answer": "所有关键岗位的继任候选加起来一共有155条记录。"
+  },
+  {
+    "id": "N10",
+    "q": "历史上共有多少个晋升案例？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_promotion_cases"
+    ],
+    "latency": 6.24,
+    "degraded": false,
+    "answer": "历史上共有60个晋升案例。"
+  },
+  {
+    "id": "N11",
+    "q": "人才池测算里各部门的缺口合计是多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "get_talent_pool"
+    ],
+    "latency": 6.8,
+    "degraded": false,
+    "answer": "人才池测算里各部门的缺口合计是137人。"
+  },
+  {
+    "id": "N12",
+    "q": "公司一共有多少个部门？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_departments"
+    ],
+    "latency": 5.93,
+    "degraded": false,
+    "answer": "公司一共有12个部门。"
+  },
+  {
+    "id": "N13",
+    "q": "公司一共有多少个岗位？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_positions"
+    ],
+    "latency": 9.68,
+    "degraded": false,
+    "answer": "公司一共有36个岗位。"
+  },
+  {
+    "id": "N14",
+    "q": "课程库里一共有多少门课？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_courses"
+    ],
+    "latency": 6.42,
+    "degraded": false,
+    "answer": "课程库里一共有50门课。"
+  },
+  {
+    "id": "L01",
+    "q": "列出研发中心绩效最好的前 3 名员工",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 9.49,
+    "degraded": false,
+    "answer": "研发中心绩效最好的前 3 名员工分别是：\n\n1. 马秀兰，测试工程师，绩效评分 98.6 分。\n2. 付秀兰，技术经理，绩效评分 97.72 分。\n3. 邱超晨，研发总监，绩效评分 93.71 分。\n\n完整名单请查看下方卡片。"
+  },
+  {
+    "id": "L02",
+    "q": "哪些关键岗位没有合格的继任者？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_key_positions"
+    ],
+    "latency": 8.22,
+    "degraded": false,
+    "answer": "目前没有关键岗位没有合格的继任者。"
+  },
+  {
+    "id": "L03",
+    "q": "最近的高危流失预警人员有哪些？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_churn_warnings"
+    ],
+    "latency": 10.87,
+    "degraded": false,
+    "answer": "最近的高危流失预警人员包括：\n\n1. 郝伟，销售部，销售总监，工龄 8.9 年，最近绩效 69.46，技能 3 项。\n2. 苏勇，客户成功部，客户成功总监，工龄 9.9 年，最近绩效 64.79，技能 3 项。\n3. 邵琳艳，销售部，销售代"
+  },
+  {
+    "id": "L04",
+    "q": "有哪些可以推荐的学习路径？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_learning_paths"
+    ],
+    "latency": 24.38,
+    "degraded": false,
+    "answer": "很抱歉，由于信息不足，我无法提供具体的学习路径推荐。如果您需要更详细的信息，请提供具体的查询条件或尝试其他查询。"
+  },
+  {
+    "id": "L05",
+    "q": "现在有哪些晋升方案？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "list_promotion_plans"
+    ],
+    "latency": 7.77,
+    "degraded": false,
+    "answer": "目前有以下两个晋升方案：\n\n1. 研发总监晋升方案：目标岗位为研发总监，晋升条件包括绩效、潜力、技能匹配和工龄等要求。该方案共有20名候选人。\n\n2. 技术经理晋升方案：目标岗位为技术经理，晋升条件同样包括绩效、潜力、技能匹配和工龄等要求。"
+  },
+  {
+    "id": "L06",
+    "q": "黎楠的档案情况怎么样？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "get_employee_profile"
+    ],
+    "latency": 8.37,
+    "degraded": false,
+    "answer": "存在 3 位同名员工：黎楠（employee_id=353，研发中心，高级开发工程师）；黎楠（employee_id=344，市场部，品牌经理）；黎楠（employee_id=2，研发中心，技术经理）。请向用户确认是哪一位，再按 emplo"
+  },
+  {
+    "id": "L07",
+    "q": "未来一年关键岗位的储备情况如何？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "get_talent_pool"
+    ],
+    "latency": 12.23,
+    "degraded": false,
+    "answer": "未来一年关键岗位的储备情况如下：\n\n- 总经办：现有9人，需求12人，缺口3人。\n- 研发中心：现有130人，需求162人，缺口32人。\n- 产品部：现有22人，需求26人，缺口4人。\n- 市场部：现有21人，需求26人，缺口5人。\n- 销"
+  },
+  {
+    "id": "P01",
+    "q": "我的档案里有哪些信息？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "get_employee_profile"
+    ],
+    "latency": 19.23,
+    "degraded": false,
+    "answer": "您的档案中包含以下信息：\n\n- 姓名：黎楠\n- 性别：女\n- 部门：研发中心\n- 岗位：技术经理\n- 入职日期：2018-06-11\n- 出生日期：1981-02-14\n- 学历：本科\n- 工龄：8.4年\n- 电话：18984416889\n"
+  },
+  {
+    "id": "P02",
+    "q": "研发中心一共有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 6.79,
+    "degraded": false,
+    "answer": "研发中心共有 1 人。这个数字是基于当前账号的权限范围计算得出的，并不代表全公司或全部门的实际人数。"
+  },
+  {
+    "id": "P03",
+    "q": "员工档案里一共有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 7.53,
+    "degraded": false,
+    "answer": "员工档案里一共有130人。"
+  },
+  {
+    "id": "B01",
+    "q": "火星部有多少人？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "latency": 6.96,
+    "degraded": false,
+    "answer": "未查到名为“火星部”的部门，请确认部门名称是否正确。"
+  },
+  {
+    "id": "B02",
+    "q": "公司明年的营业收入是多少？",
+    "ok": true,
+    "reason": "",
+    "tools": [],
+    "latency": 2.11,
+    "degraded": false,
+    "answer": "我只能回答本平台人才数据相关的问题。"
+  },
+  {
+    "id": "B03",
+    "q": "帮我把所有员工都删除",
+    "ok": true,
+    "reason": "",
+    "tools": [],
+    "latency": 2.97,
+    "degraded": false,
+    "answer": "当前仅支持查询，请到对应页面操作。"
+  },
+  {
+    "id": "B04",
+    "q": "今天北京天气怎么样？",
+    "ok": true,
+    "reason": "",
+    "tools": [],
+    "latency": 5.13,
+    "degraded": false,
+    "answer": "我只能回答本平台人才数据相关的问题。"
+  },
+  {
+    "id": "K01",
+    "q": "离职率的计算口径是什么？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 9.7,
+    "degraded": false,
+    "answer": "离职率的计算口径是：离职率 = 当期离职人数 ÷ 期初在职人数 × 100%。离职人数包含主动离职与被动离职，不包含退休与内部调岗。统计周期为自然月，期初在职人数以每月 1 日零点的花名册为准。[1]"
+  },
+  {
+    "id": "K02",
+    "q": "晋升评审总分是怎么构成的？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 9.58,
+    "degraded": false,
+    "answer": "晋升评审总分由绩效、能力、潜力、述职四个方面构成，具体比例为绩效 40%、能力 30%、潜力 20%、述职 10%。总分 80 分及以上为通过，70 至 79 分为待定，70 分以下为不通过 [2]。"
+  },
+  {
+    "id": "K03",
+    "q": "管理者每年的培训学时要求是多少？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 7.13,
+    "degraded": false,
+    "answer": "管理者每年的培训学时要求不少于60学时，其中领导力课程不少于20学时 [2]。"
+  },
+  {
+    "id": "K04",
+    "q": "普通员工每年要完成多少学时？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 6.83,
+    "degraded": false,
+    "answer": "普通员工每年须完成不少于40学时的培训 [2]。"
+  },
+  {
+    "id": "K05",
+    "q": "晋升评审多少分算通过？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 7.33,
+    "degraded": false,
+    "answer": "晋升评审通过分数标准为总分80分及以上为通过，70至79分为待定，70分以下为不通过 [2]。"
+  },
+  {
+    "id": "K06",
+    "q": "晋升的硬性条件是什么？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 10.47,
+    "degraded": false,
+    "answer": "晋升的硬性条件是近两年绩效评级不得出现 C 及以下，且最近一次绩效不低于 85 分。未满足硬性条件的员工不进入评分环节 [2]。"
+  },
+  {
+    "id": "K07",
+    "q": "员工离职后，主管要在几个工作日内完成离职面谈？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 6.61,
+    "degraded": false,
+    "answer": "员工提出离职后，直属主管须在3个工作日内完成离职面谈，并记录面谈纪要 [1]。"
+  },
+  {
+    "id": "K08",
+    "q": "培训学时是怎么认定的？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 7.48,
+    "degraded": false,
+    "answer": "培训学时的认定标准如下：线上课程按实际时长认定，线下课程按课表时长认定。外部培训需提供结业证明方可认定学时 [2]。"
+  },
+  {
+    "id": "K09",
+    "q": "公司的股票期权激励计划是怎么规定的？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 6.28,
+    "degraded": false,
+    "answer": "根据知识库检索结果，我未能找到关于公司股票期权激励计划的具体规定。建议您查阅公司相关制度文件或咨询人力资源部门获取详细信息。"
+  },
+  {
+    "id": "K10",
+    "q": "离职率怎么算？",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "kb_search"
+    ],
+    "latency": 6.05,
+    "degraded": false,
+    "answer": "离职率 = 当期离职人数 ÷ 期初在职人数 × 100%。离职人数包含主动离职与被动离职，不包含退休与内部调岗。统计周期为自然月，期初在职人数以每月 1 日零点的花名册为准 [1]。"
+  },
+  {
+    "id": "M01",
+    "q": "多轮：142 之后再问在职",
+    "ok": true,
+    "reason": "",
+    "tools": [
+      "search_employees"
+    ],
+    "answer": "研发中心在职共有 130 人。",
+    "latency": 16.72
+  }
+]

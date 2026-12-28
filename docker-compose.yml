@@ -1,0 +1,51 @@
+# 仅启动"依赖服务"，应用三端（backend/frontend/agent-service）在宿主机跑，便于调试与热更新。
+# 启动：docker compose up -d
+# 停止：docker compose down          （保留数据）
+# 清库：docker compose down -v       （删除数据卷，谨慎）
+name: talent-platform
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tp-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tp_dev}
+      TZ: Asia/Shanghai
+    ports:
+      # 宿主 3306 已被本机 mysqld 占用，默认走 3307；容器内仍是 3306
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      # 数据用命名卷（性能优先）；结构与种子数据由 sql/ 下的脚本重建
+      - tp_mysql_data:/var/lib/mysql
+      # 首次初始化（卷为空时）自动执行 sql/schema/*.sql，按文件名排序
+      - ./sql/schema:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: tp-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "no"]
+    ports:
+      # 宿主机用 6380：本机 127.0.0.1:6379 常被本地 Redis 服务占用，直连会连到别人身上
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  tp_mysql_data:
+    name: tp_mysql_data

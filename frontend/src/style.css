@@ -1,0 +1,423 @@
+:root {
+  --tp-bg: #f7fafc;
+  --tp-surface: #ffffff;
+  --tp-ink: #14161a;
+  --tp-sub: #8b909a;
+  --tp-line: #edeff4;
+  /* 兼容各分册页面里使用的别名变量（--tp-border/--tp-text），避免边框与文字颜色失效 */
+  --tp-border: #edeff4;
+  --tp-text: #14161a;
+  --tp-primary: #2b8bf5;
+  --tp-primary-soft: #e9f4ff;
+  --tp-success: #16a34a;
+  --tp-warn: #f59e0b;
+  --tp-danger: #e5484d;
+  --tp-radius: 10px;
+  --tp-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* Element Plus 主题变量 */
+  --el-color-primary: #2b8bf5;
+  --el-color-primary-light-3: #6fb4f8;
+  --el-color-primary-light-5: #a3cdfa;
+  --el-color-primary-light-7: #cbe4fc;
+  --el-color-primary-light-8: #ddeefd;
+  --el-color-primary-light-9: #eef7ff;
+  --el-border-radius-base: 6px;
+  --el-text-color-primary: #14161a;
+  --el-text-color-regular: #4b5058;
+  --el-text-color-secondary: #8b909a;
+  --el-border-color: #e8eaf0;
+  --el-border-color-light: #eef0f5;
+  --el-border-color-lighter: #f2f4f8;
+  --el-fill-color-blank: #ffffff;
+  --el-font-size-base: 13px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--tp-bg);
+  color: var(--tp-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 页面骨架 ---------- */
+.page {
+  padding: 26px 32px 40px;
+  max-width: 1440px;
+}
+
+.page-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+  color: var(--tp-ink);
+}
+
+.page-sub {
+  margin: 0 0 22px;
+  color: var(--tp-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tp-primary);
+  margin-bottom: 10px;
+}
+
+/* 实心三角标记，替代纯文字标题前缀；与侧边栏箭头保持同一视觉语言 */
+.page-eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  background: var(--tp-primary);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0.9;
+}
+
+/* ---------- 卡片 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 14px;
+}
+
+.tp-card {
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  padding: 20px;
+  box-shadow: var(--tp-shadow);
+}
+
+.tp-card .label {
+  color: var(--tp-sub);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.tp-card .value {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  margin-top: 8px;
+}
+
+.tp-card .unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tp-sub);
+  margin-left: 4px;
+}
+
+/* 指标卡：右上角小图标 */
+.stat {
+  position: relative;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  padding: 18px 20px;
+  box-shadow: var(--tp-shadow);
+}
+.stat .label {
+  font-size: 12px;
+  color: var(--tp-sub);
+}
+
+.stat .value {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  margin-top: 8px;
+}
+
+.stat .unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tp-sub);
+  margin-left: 4px;
+}
+
+.stat .ico {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tp-primary-soft);
+  color: var(--tp-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat .ico.green {
+  background: #eafaf0;
+  color: #16a34a;
+}
+
+.stat .ico.amber {
+  background: #fff6e8;
+  color: #d97706;
+}
+
+.stat .ico.red {
+  background: #fdeeee;
+  color: #dc2626;
+}
+
+/* 指标卡组（stat-*）：各分册页面统一使用；页面内 scoped 同名样式会覆盖此默认值 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  color: var(--tp-sub);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 650;
+  margin-top: 6px;
+  letter-spacing: -0.03em;
+}
+
+.stat-value.good {
+  color: var(--tp-success);
+}
+
+.stat-value.warn {
+  color: var(--tp-warn);
+}
+
+.stat-value.danger {
+  color: var(--tp-danger);
+}
+
+.stat-hint {
+  font-size: 11px;
+  color: var(--tp-sub);
+  margin-top: 4px;
+}
+
+.unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tp-sub);
+  margin-left: 4px;
+}
+
+/* ---------- Element Plus 细节对齐 ---------- */
+.el-button {
+  font-weight: 500;
+}
+
+.el-button--primary {
+  box-shadow: 0 1px 2px rgba(47, 107, 255, 0.18);
+}
+
+.el-button.is-plain,
+.el-button--primary.is-plain {
+  background: #fff;
+  border-color: var(--tp-line);
+  color: #3d434d;
+}
+
+.el-button--primary.is-plain {
+  color: var(--tp-primary);
+  border-color: #d7e1ff;
+  background: #f8faff;
+  box-shadow: none;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #e8eaf0 inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--tp-primary) inset;
+}
+
+.el-tabs__header {
+  margin-bottom: 18px;
+}
+
+.el-tabs__nav-wrap::after {
+  height: 1px;
+  background: var(--tp-line);
+}
+
+.el-tabs__item {
+  font-weight: 500;
+  color: #6b7079;
+}
+
+.el-tabs__item.is-active {
+  color: var(--tp-primary);
+  font-weight: 600;
+}
+
+.el-table {
+  --el-table-border-color: #f2f4f8;
+  --el-table-header-bg-color: #fbfcfe;
+  --el-table-row-hover-bg-color: #f8faff;
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  background: #fbfcfe !important;
+  color: var(--tp-sub);
+  font-weight: 500;
+  font-size: 12px;
+  height: 42px;
+}
+
+.el-table td.el-table__cell {
+  padding: 10px 0;
+}
+
+.el-table__inner-wrapper::before {
+  display: none;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fcfdff;
+}
+
+.el-tag {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.el-dialog {
+  border-radius: 12px;
+  padding: 4px;
+}
+
+/* 弹窗统一留白：左右 24px 对齐头部，上下收紧避免内容贴边 */
+.el-dialog__header {
+  padding: 18px 24px 4px;
+}
+
+.el-dialog__body {
+  padding: 10px 24px 4px;
+}
+
+.el-dialog__footer {
+  padding: 6px 24px 18px;
+}
+
+/* 弹窗表单更紧凑，避免一屏只有几个字段 */
+.el-dialog__body .el-form-item {
+  margin-bottom: 14px;
+}
+
+.el-dialog__title {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.el-drawer__header {
+  margin-bottom: 16px;
+  padding: 20px 24px 0;
+  color: var(--tp-ink);
+}
+
+.el-drawer__body {
+  padding: 0 24px 24px;
+}
+
+.el-progress-bar__outer {
+  background: #f0f2f7;
+}
+
+.el-empty__description p {
+  color: var(--tp-sub);
+}
+
+/* ---------- 通用布局工具 ---------- */
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.muted {
+  color: var(--tp-sub);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.1px;
+}
+
+/* 大列表不套卡片：只保留上下分隔线，避免"卡片里套表格"的双层边框 */
+.flat-table {
+  background: var(--tp-surface);
+  border-top: 1px solid var(--tp-line);
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.flat-table .el-table__inner-wrapper::before {
+  display: none;
+}
+
+.list-block {
+  margin-top: 22px;
+}
+
+/* Tab 页的表格是主体内容，不再套卡片，只给一点上边距 */
+.tab-block {
+  margin-top: 6px;
+}
+
+.tab-block .el-table {
+  background: var(--tp-surface);
+  border-top: 1px solid var(--tp-line);
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.tab-block .el-table__inner-wrapper::before {
+  display: none;
+}
