@@ -11,9 +11,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable
 
-import httpx
-
-from ..config import settings
+from ..config import HTTP, settings
 
 logger = logging.getLogger(__name__)
 
@@ -141,8 +139,7 @@ class ToolRegistry:
         }
         url = settings.backend_base_url.rstrip("/") + "/api/v1/agent/tools/call-log"
         try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
-                await client.post(url, json=payload, headers={"satoken": token})
+            await HTTP.post(url, json=payload, headers={"satoken": token}, timeout=3.0)
         except Exception as e:  # noqa: BLE001
             logger.warning("tool call audit failed: %s", e)
 

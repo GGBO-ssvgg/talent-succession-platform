@@ -79,6 +79,7 @@ cd talent-succession-platform
 | 指标 | 结果 | 怎么复现 |
 |---|---|---|
 | Agent 评测集 | **39 / 39 通过**（工具命中 34/34、关键数值一致 24/24、平均约 8 s/条） | `agent-service/tests/eval_agent.py`（需真实 LLM Key） |
+| 稳定性压测 | **6 / 6 通过**（12 轮长对话、8 路并发、2001 字超长输入、无权限、轮次耗尽）；SSE 首事件 **0.15 s**，8 并发墙钟 14.5 s | `agent-service/tests/stress_agent.py` |
 | Python 单测 | **34 个用例通过** | `python -m unittest discover -s tests`（`agent-service/`） |
 | 后端单测 | 4 个 JUnit 测试类（继任打分 / 岗位风险 / 流失扫描 / 晋升评分） | `backend> .\mvnw.cmd test` |
 | RAG 检索 | 端到端 **20 / 20**，真实 embedding（2048 维） | `agent-service/tests/` |

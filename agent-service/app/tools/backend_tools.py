@@ -7,9 +7,7 @@ import asyncio
 import logging
 from typing import Any
 
-import httpx
-
-from ..config import settings
+from ..config import HTTP, settings
 from .registry import registry
 
 logger = logging.getLogger(__name__)
@@ -23,8 +21,7 @@ async def _get(path: str, params: dict[str, Any] | None, ctx: dict[str, Any]) ->
     url = settings.backend_base_url.rstrip("/") + path
     # 去掉 None 与空串：后端布尔/数值参数收到 "view=" 这类空值会报类型转换失败
     clean = {k: v for k, v in (params or {}).items() if v is not None and v != ""}
-    async with httpx.AsyncClient(timeout=10.0) as client:
-        resp = await client.get(url, params=clean, headers=headers)
+    resp = await HTTP.get(url, params=clean, headers=headers, timeout=10.0)
     body = resp.json()
     if body.get("code") != 0:
         raise RuntimeError(body.get("msg") or f"后端返回 {resp.status_code}")

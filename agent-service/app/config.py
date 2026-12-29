@@ -1,5 +1,6 @@
 import logging
 
+import httpx
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -49,6 +50,10 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
+# 内部接口复用的 HTTP 客户端：trust_env=False 跳过系统代理探测，
+# 否则本地请求会被代理设置拖慢（实测每次 ~0.6s）甚至劫持。
+HTTP = httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=5.0), trust_env=False)
+
 
 async def sync_llm_config() -> dict | None:
     """拉取后端当前生效的大模型方案并应用到 llm 模块。
@@ -61,9 +66,8 @@ async def sync_llm_config() -> dict | None:
 
     url = settings.backend_base_url.rstrip("/") + "/api/v1/system/llm/runtime"
     try:
-        async with httpx.AsyncClient(timeout=5.0) as client:
-            # 该接口下发的是明文凭据，必须带内部令牌
-            resp = await client.get(url, headers={"X-Internal-Token": settings.internal_token})
+        # 复用连接池：每次对话都会调一次，新建客户端要重做连接与代理探测（~0.6s）
+        resp = await HTTP.get(url, headers={"X-Internal-Token": settings.internal_token}, timeout=5.0)
         body = resp.json()
         if body.get("code") != 0:
             raise RuntimeError(body.get("msg") or "backend error")

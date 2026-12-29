@@ -8,18 +8,18 @@
 事件类型：thought / tool / delta / done / error
 """
 
+import asyncio
 import json
 import logging
 from typing import Any
 
-import httpx
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from .agents.registry import AGENTS
-from .config import settings, sync_llm_config
+from .config import HTTP, settings, sync_llm_config
 from .graph.supervisor import stream_reply
 from .tools import backend_tools, kb_tools  # noqa: F401  注册工具
 from .tools.registry import has_permission, registry
@@ -69,8 +69,7 @@ async def load_identity(token: str) -> tuple[dict[str, Any], list[str]]:
         return {}, []
     url = settings.backend_base_url.rstrip("/") + "/api/v1/auth/me"
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.get(url, headers={"satoken": token})
+        resp = await HTTP.get(url, headers={"satoken": token}, timeout=10.0)
         body = resp.json()
         if body.get("code") != 0:
             return {}, []
@@ -83,6 +82,15 @@ async def load_identity(token: str) -> tuple[dict[str, Any], list[str]]:
 
 BASE = settings.backend_base_url.rstrip("/")
 
+# 后台任务集合：落库这类"失败也不该影响回答"的动作丢进去，避免阻塞首字节
+_BG: set[asyncio.Task] = set()
+
+
+def _bg(coro) -> None:
+    task = asyncio.create_task(coro)
+    _BG.add(task)
+    task.add_done_callback(_BG.discard)
+
 
 async def load_history(token: str, session_id: str, limit: int = 10) -> list[dict[str, Any]]:
     """从后端读该会话的历史消息，已按时间正序。
@@ -92,12 +100,12 @@ async def load_history(token: str, session_id: str, limit: int = 10) -> list[dic
     if not token:
         return []
     try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            resp = await client.get(
-                f"{BASE}/api/v1/agent/sessions/internal/{session_id}/history",
-                params={"limit": limit},
-                headers={"satoken": token},
-            )
+        resp = await HTTP.get(
+            f"{BASE}/api/v1/agent/sessions/internal/{session_id}/history",
+            params={"limit": limit},
+            headers={"satoken": token},
+            timeout=8.0,
+        )
         body = resp.json()
         if body.get("code") != 0:
             return []
@@ -120,12 +128,12 @@ async def save_message(
         except (TypeError, ValueError):
             pass
     try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            await client.post(
-                f"{BASE}/api/v1/agent/sessions/internal/{session_id}/messages",
-                json=payload,
-                headers={"satoken": token},
-            )
+        await HTTP.post(
+            f"{BASE}/api/v1/agent/sessions/internal/{session_id}/messages",
+            json=payload,
+            headers={"satoken": token},
+            timeout=8.0,
+        )
     except Exception as e:  # noqa: BLE001
         logging.warning("save message failed: %s", e)
 
@@ -206,7 +214,10 @@ async def chat_endpoint(req: ChatRequest, request: Request) -> StreamingResponse
     token = request.headers.get("satoken", "")
     # 每次对话拉一次生效方案，前端改配置后立即生效，无需重启 Agent
     await sync_llm_config()
-    me, permissions = await load_identity(token)
+    # 身份与历史互不依赖，并发拉取；用户消息改为后台落库，不阻塞首字节
+    (me, permissions), history = await asyncio.gather(
+        load_identity(token), load_history(token, req.sessionId)
+    )
     ctx = {
         "user_id": me.get("id") or req.context.get("userId"),
         "user_name": me.get("realName") or me.get("username"),
@@ -226,9 +237,8 @@ async def chat_endpoint(req: ChatRequest, request: Request) -> StreamingResponse
         logging.warning("no agent tools allowed for user: %s", me.get("username"))
 
     # 上下文从后端读，落库也在后端做：重启 Agent 服务不会丢历史
-    history = await load_history(token, req.sessionId)
-    # 用户消息在开始时就落库，避免模型报错时这轮提问完全丢失
-    await save_message(token, req.sessionId, "user", req.message)
+    # 用户消息在开始时就落库，避免模型报错时这轮提问完全丢失（后台执行，不拖慢首字节）
+    _bg(save_message(token, req.sessionId, "user", req.message))
 
     async def gen():
         answer = ""
