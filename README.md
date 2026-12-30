@@ -105,7 +105,6 @@ cd talent-succession-platform
 
 | 文件 | 作用 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | 协作规则与边界（AI 编码必读） |
 | [Docs/README.md](Docs/README.md) | 文档总导航与项目心智模型 |
 | [Docs/00-总览/运行说明.md](Docs/00-总览/运行说明.md) | 启动细节与实测记录 |
 | [Docs/00-总览/开发环境.md](Docs/00-总览/开发环境.md) | 版本与端口基线 |
